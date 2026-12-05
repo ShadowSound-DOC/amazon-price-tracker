@@ -2,6 +2,7 @@
 import os
 import re
 import smtplib
+import ssl
 from email.mime.text import MIMEText
 
 import requests
@@ -74,8 +75,9 @@ if number <= BUY_PRICE:
     msg["Subject"] = f"Amazon alert: at or below {BUY_PRICE} {CURRENCY_HINT}"
     msg["From"] = EMAIL
     msg["To"] = EMAIL_2
+    context = ssl.create_default_context()
     with smtplib.SMTP("smtp.gmail.com", 587) as connection:
-        connection.starttls()
+        connection.starttls(context=context)
         connection.login(user=EMAIL, password=PASSWORD)
         connection.sendmail(from_addr=EMAIL, to_addrs=EMAIL_2, msg=msg.as_string())
     print("Alert email sent.")
